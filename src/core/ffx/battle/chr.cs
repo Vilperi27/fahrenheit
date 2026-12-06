@@ -161,7 +161,7 @@ public unsafe struct Chr {
     [FieldOffset(0x438)] public byte      neck_target_id;
     [FieldOffset(0x43B)] public byte      stat_win_pose;
     [FieldOffset(0x43C)] public sbyte     stat_win_se;
-    [FieldOffset(0x43D)] public bool      stat_appear_motion_flag;
+    [FieldOffset(0x43D)] public byte      stat_appear_motion_flag;
     [FieldOffset(0x43E)] public byte      stat_live_motion;
     [FieldOffset(0x442)] public byte      stat_num_print_element;
     [FieldOffset(0x446)] public byte      stat_command_type;
@@ -209,6 +209,10 @@ public unsafe struct Chr {
     [FieldOffset(0xDDE)] public bool      stat_blow_exist_flag;
     [FieldOffset(0xDEB)] public byte      steal_count;
     [FieldOffset(0xDEC)] public byte      stat_will_die;
+    [FieldOffset(0xDF4)] public bool      turn_requested;
+    [FieldOffset(0xDF5)] public byte      script_section;
+    [FieldOffset(0xDF6)] public byte      script_worker_count;
+    [FieldOffset(0xDF7)] public bool      pre_turn_requested;
     [FieldOffset(0xDF9)] public byte      stat_cursor_element;
     [FieldOffset(0xE0C)] public byte      stat_effvar;
     [FieldOffset(0xE0E)] public byte      stat_effect_hit_num;

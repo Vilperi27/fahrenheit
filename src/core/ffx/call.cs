@@ -815,6 +815,11 @@ public static partial class FhCall {
         => new( new FhCallLocation("FFX.exe", 0x3852F0) );
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    public unsafe delegate ushort* d_GetChrSubmenuCommands(int chr_id, int arg2, int* out_count);
+    public static FhCallHandle<d_GetChrSubmenuCommands> GetChrSubmenuCommands
+        => new( new FhCallLocation("FFX.exe", 0x385410) );
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate int d_MsPayGIL(int arg1);
     public static FhCallHandle<d_MsPayGIL> MsPayGIL
         => new( new FhCallLocation("FFX.exe", 0x3859A0) );
@@ -975,11 +980,21 @@ public static partial class FhCall {
     public static FhCallHandle<d_MsGetChr> MsGetChr
         => new( new FhCallLocation("FFX.exe", 0x394020) );
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    public delegate int d_IsChrTargetRestricted(int chr_id, uint com_id);
+    public static FhCallHandle<d_IsChrTargetRestricted> IsChrTargetRestricted
+        => new( new FhCallLocation("FFX.exe", 0x394F20) );
+
     // TODO: IS COMMON
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate Chr* d_MsGetMon(byte mon_idx);
     public static FhCallHandle<d_MsGetMon> MsGetMon
         => new( new FhCallLocation("FFX.exe", 0x395AA0) );
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    public unsafe delegate byte* d_GetChrScriptEntry(int kind, int chr_id, int purpose, int* out_worker_base);
+    public static FhCallHandle<d_GetChrScriptEntry> GetChrScriptEntry
+        => new( new FhCallLocation("FFX.exe", 0x398590) );
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate uint d_MsApUp(int chr_id, Chr* chr, int base_ap_add, uint arg4);
@@ -1125,6 +1140,16 @@ public static partial class FhCall {
         => new( new FhCallLocation("FFX.exe", 0x3AC600) );
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    public delegate int d_AddChrCommand(int chr_id, uint com_id, int selector, int position);
+    public static FhCallHandle<d_AddChrCommand> AddChrCommand
+        => new( new FhCallLocation("FFX.exe", 0x3AC840) );
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    public delegate int d_QueueChrCommand(int chr_id, uint com_id, uint target_mask, int arg4, int arg5);
+    public static FhCallHandle<d_QueueChrCommand> QueueChrCommand
+        => new( new FhCallLocation("FFX.exe", 0x3AC9C0) );
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int d_MsActionRequest(int target_id, int attacker_id, int arg3, int arg4, int arg5, void* arg6);
     public static FhCallHandle<d_MsActionRequest> MsActionRequest
         => new( new FhCallLocation("FFX.exe", 0x3ACEB0) );
@@ -1165,6 +1190,11 @@ public static partial class FhCall {
         => new( new FhCallLocation("FFX.exe", 0x42CBA0) );
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    public unsafe delegate int d_AtelRunWorker(AtelBasicWorker* worker, int entry_idx, int arg3);
+    public static FhCallHandle<d_AtelRunWorker> AtelRunWorker
+        => new( new FhCallLocation("FFX.exe", 0x4641E0) );
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate void d_FUN_00467230(byte opcode, AtelWorkThread* thread, AtelBasicWorker* work, AtelStack* stack);
     public static FhCallHandle<d_FUN_00467230> FUN_00467230
         => new( new FhCallLocation("FFX.exe", 0x467230) );
@@ -1173,6 +1203,11 @@ public static partial class FhCall {
     public unsafe delegate int d_FUN_004673d0(byte opcode, AtelBasicWorker* work, AtelWorkThread* thread, AtelStack* stack, uint arg5);
     public static FhCallHandle<d_FUN_004673d0> FUN_004673d0
         => new( new FhCallLocation("FFX.exe", 0x4673D0) );
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    public unsafe delegate AtelBasicWorker* d_AtelGetWorker(int worker_idx);
+    public static FhCallHandle<d_AtelGetWorker> AtelGetWorker
+        => new( new FhCallLocation("FFX.exe", 0x46A830) );
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate nint d_AtelGetCurCtrlWork();
